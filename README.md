@@ -2,7 +2,7 @@
 
 A demo ecommerce storefront built with **Next.js 16** that uses [SceneSKU API](https://scenesku.com) product data and lifestyle imagery to simulate a real multi-category online store.
 
-**Live demo:** [https://nextjs-dome.scenesku.com](https://nextjs-dome.scenesku.com)
+**Live demo:** [https://nextjs-demo.scenesku.com](https://nextjs-demo.scenesku.com)
 
 ---
 
