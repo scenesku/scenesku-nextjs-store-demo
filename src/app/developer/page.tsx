@@ -14,7 +14,7 @@ export const revalidate = 3600; // ISR: revalidate hourly
 
 export default async function ProductsPage() {
   const res = await fetch(
-    "https://api.scenesku.com/v1/packs?category=electronics&per_page=12",
+    "https://api.scenesku.com/v1/scene-packs?category=electronics&per_page=12",
     {
       headers: {
         Authorization: \`Bearer \${process.env.SCENESKU_API_KEY}\`,
@@ -46,7 +46,7 @@ export default async function ProductsPage() {
 
 const staticParamsExample = `// app/products/[id]/page.tsx — SSG with generateStaticParams
 export async function generateStaticParams() {
-  const res = await fetch("https://api.scenesku.com/v1/packs?per_page=100", {
+  const res = await fetch("https://api.scenesku.com/v1/scene-packs?per_page=100", {
     headers: { Authorization: \`Bearer \${process.env.SCENESKU_API_KEY}\` },
   });
   const { data } = await res.json();
@@ -54,7 +54,7 @@ export async function generateStaticParams() {
 }
 
 export default async function ProductPage({ params }: { params: { id: string } }) {
-  const res = await fetch(\`https://api.scenesku.com/v1/packs/\${params.id}\`, {
+  const res = await fetch(\`https://api.scenesku.com/v1/scene-packs/\${params.id}\`, {
     headers: { Authorization: \`Bearer \${process.env.SCENESKU_API_KEY}\` },
   });
   const pack = await res.json();
@@ -113,7 +113,8 @@ export default function DeveloperPage() {
           {[
             { label: "Get API Key", href: "https://scenesku.com", desc: "Sign up for free" },
             { label: "Browse Packs", href: "/", desc: "See live demo" },
-            { label: "View on GitHub", href: "https://github.com/antlin2010/scenesku-nextjs-electronics-store-demo", desc: "This demo's source" },
+            { label: "API Docs", href: "https://scenesku.com/docs", desc: "Full API reference" },
+            { label: "View on GitHub", href: "https://github.com/scenesku/scenesku-nextjs-store-demo", desc: "This demo's source" },
           ].map((l) => (
             <a
               key={l.href}
@@ -186,18 +187,23 @@ export default function DeveloperPage() {
 
         {/* API Reference */}
         <section className="mb-10">
-          <h2 className="text-xl font-bold text-text-primary mb-4">API Reference</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-bold text-text-primary">API Reference</h2>
+            <a href="https://scenesku.com/docs" target="_blank" rel="noopener noreferrer" className="text-sm text-accent hover:underline font-medium">
+              Full docs ↗
+            </a>
+          </div>
 
           <div className="space-y-4">
             {[
               {
                 method: "GET",
-                endpoint: "/v1/packs",
+                endpoint: "/v1/scene-packs",
                 desc: "List scene packs. Supports ?category=<slug>, ?page=<n>, ?per_page=<n>.",
               },
               {
                 method: "GET",
-                endpoint: "/v1/packs/:id",
+                endpoint: "/v1/scene-packs/:id",
                 desc: "Fetch a single pack with full image set and product data.",
               },
               {
